@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Evaluación Unidad 3 — Búsqueda avanzada con MongoDB
 
 Entidad asignada: **Libro** (relación **1:N** con Usuario — un usuario puede
@@ -124,3 +125,7 @@ git push -u origin main
 
 > Nota: el RUT `12345678-5` es solo un ejemplo con formato válido; usa un RUT
 > real cuyo dígito verificador sea correcto al probar.
+=======
+# evaluacion-unidad3
+Eva3 Base de datos no estructuradas 
+>>>>>>> 19a7acf44e0ba49ba74ee48039f05737da907f2e
