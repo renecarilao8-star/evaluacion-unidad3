@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Usuarios y Libros</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 40px; background: #f7f7f9; color: #222; }
+  h1 { margin-bottom: 4px; }
+  h2 { font-size: 18px; margin-top: 0; }
+  .panel { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); padding: 20px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .campo { display: flex; flex-direction: column; gap: 4px; }
+  .campo.full { grid-column: 1 / -1; }
+  label { font-size: 13px; font-weight: bold; color: #444; }
+  input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+  button { margin-top: 14px; padding: 10px 18px; background: #1f1f1f; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  button:hover { background: #333; }
+  .mensaje { margin-top: 10px; font-size: 14px; padding: 8px 10px; border-radius: 4px; display: none; }
+  .mensaje.ok { background: #e6f4ea; color: #1e7d34; display: block; }
+  .mensaje.error { background: #fdecea; color: #b3261e; display: block; }
+  table { border-collapse: collapse; width: 100%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; font-size: 14px; vertical-align: top; }
+  th { background: #1f1f1f; color: #fff; }
+  tr:nth-child(even) { background: #fafafa; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; color: #fff; }
+  .activo { background: #2e7d32; }
+  .inactivo { background: #c62828; }
+  .libro-item { margin-bottom: 4px; }
+  #estado { margin-bottom: 12px; color: #555; }
+</style>
+</head>
+<body>
+  <h1>Gestión de Usuarios y Libros</h1>
+
+  <!-- ===================== FORMULARIO USUARIO ===================== -->
+  <div class="panel">
+    <h2>Registrar Usuario</h2>
+    <form id="formUsuario">
+      <div class="grid">
+        <div class="campo">
+          <label>Nombre completo *</label>
+          <input type="text" name="nombre" required />
+        </div>
+        <div class="campo">
+          <label>RUT (ej: 12345678-5) *</label>
+          <input type="text" name="rut" required />
+        </div>
+        <div class="campo">
+          <label>Correo *</label>
+          <input type="email" name="correo" required />
+        </div>
+        <div class="campo">
+          <label>Teléfono</label>
+          <input type="text" name="telefono" />
+        </div>
+        <div class="campo">
+          <label>Fecha de nacimiento</label>
+          <input type="date" name="fechaNacimiento" />
+        </div>
+        <div class="campo">
+          <label>Nacionalidad (ISO-3166, ej: CL) *</label>
+          <input type="text" name="nacionalidad" maxlength="2" required />
+        </div>
+        <div class="campo">
+          <label>Género</label>
+          <select name="genero">
+            <option value="">-- Seleccionar --</option>
+            <option value="M">M</option>
+            <option value="F">F</option>
+            <option value="O">O</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Contraseña (mín. 8 caracteres) *</label>
+          <input type="password" name="contrasena" required minlength="8" />
+        </div>
+        <div class="campo">
+          <label>Comuna *</label>
+          <input type="text" name="comuna" required />
+        </div>
+        <div class="campo">
+          <label>Calle *</label>
+          <input type="text" name="calle" required />
+        </div>
+        <div class="campo">
+          <label>Número *</label>
+          <input type="text" name="numero" required />
+        </div>
+        <div class="campo">
+          <label>Depto / Oficina</label>
+          <input type="text" name="departamentoOficina" />
+        </div>
+      </div>
+      <button type="submit">Registrar Usuario</button>
+      <div id="mensajeUsuario" class="mensaje"></div>
+    </form>
+  </div>
+
+  <!-- ===================== FORMULARIO LIBRO ===================== -->
+  <div class="panel">
+    <h2>Registrar Libro</h2>
+    <form id="formLibro">
+      <div class="grid">
+        <div class="campo full">
+          <label>Usuario dueño del libro *</label>
+          <select name="usuario" id="selectUsuario" required>
+            <option value="">-- Seleccionar usuario --</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Título *</label>
+          <input type="text" name="titulo" required />
+        </div>
+        <div class="campo">
+          <label>Autor *</label>
+          <input type="text" name="autor" required />
+        </div>
+        <div class="campo">
+          <label>Editorial</label>
+          <input type="text" name="editorial" />
+        </div>
+        <div class="campo">
+          <label>ISBN *</label>
+          <input type="text" name="isbn" required />
+        </div>
+        <div class="campo">
+          <label>Género literario</label>
+          <input type="text" name="genero" />
+        </div>
+        <div class="campo">
+          <label>Páginas</label>
+          <input type="number" name="paginas" min="1" />
+        </div>
+        <div class="campo">
+          <label>Fecha de publicación</label>
+          <input type="date" name="fechaPublicacion" />
+        </div>
+        <div class="campo">
+          <label>Idioma</label>
+          <input type="text" name="idioma" />
+        </div>
+        <div class="campo">
+          <label>Estado</label>
+          <select name="estado">
+            <option value="disponible">Disponible</option>
+            <option value="prestado">Prestado</option>
+            <option value="perdido">Perdido</option>
+            <option value="en_reparacion">En reparación</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Registrar Libro</button>
+      <div id="mensajeLibro" class="mensaje"></div>
+    </form>
+  </div>
+
+  <!-- ===================== TABLA DE RESULTADOS ===================== -->
+  <div class="panel">
+    <h2>Listado de Usuarios y sus Libros</h2>
+    <p id="estado">Cargando datos...</p>
+    <table id="tablaUsuarios" style="display:none">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>RUT</th>
+          <th>Correo</th>
+          <th>Nacionalidad</th>
+          <th>Estado</th>
+          <th>Libros</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoTabla"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // --- Cargar tabla de usuarios + libros (GET con $lookup) ---
+    async function cargarUsuarios() {
+      const estado = document.getElementById('estado');
+      try {
+        const respuesta = await fetch('/api/usuarios');
+        const usuarios = await respuesta.json();
+
+        if (!usuarios.length) {
+          estado.textContent = 'No hay usuarios registrados todavía.';
+          document.getElementById('tablaUsuarios').style.display = 'none';
+        } else {
+          const cuerpo = document.getElementById('cuerpoTabla');
+          cuerpo.innerHTML = usuarios.map((u) => `
+            <tr>
+              <td>${u.nombre ?? ''}</td>
+              <td>${u.rut ?? ''}</td>
+              <td>${u.correo ?? ''}</td>
+              <td>${u.nacionalidad ?? ''}</td>
+              <td><span class="badge ${u.activo ? 'activo' : 'inactivo'}">${u.activo ? 'Activo' : 'Inactivo'}</span></td>
+              <td>${
+                (u.libros && u.libros.length)
+                  ? u.libros.map(l => `<div class="libro-item">${l.titulo} — ${l.autor} (${l.isbn})</div>`).join('')
+                  : '<em>Sin libros</em>'
+              }</td>
+            </tr>
+          `).join('');
+
+          estado.style.display = 'none';
+          document.getElementById('tablaUsuarios').style.display = 'table';
+        }
+
+        // --- Rellenar el <select> del formulario de Libro con los usuarios existentes ---
+        const select = document.getElementById('selectUsuario');
+        select.innerHTML = '<option value="">-- Seleccionar usuario --</option>' +
+          usuarios.map(u => `<option value="${u._id}">${u.nombre} (${u.rut})</option>`).join('');
+      } catch (error) {
+        estado.textContent = 'Error al cargar los usuarios: ' + error.message;
+      }
+    }
+
+    function mostrarMensaje(elId, texto, tipo) {
+      const el = document.getElementById(elId);
+      el.textContent = texto;
+      el.className = 'mensaje ' + tipo;
+    }
+
+    // --- Envío del formulario de Usuario ---
+    document.getElementById('formUsuario').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const datos = Object.fromEntries(new FormData(form).entries());
+
+      const body = {
+        nombre: datos.nombre,
+        rut: datos.rut,
+        correo: datos.correo,
+        telefono: datos.telefono,
+        fechaNacimiento: datos.fechaNacimiento || undefined,
+        nacionalidad: datos.nacionalidad,
+        genero: datos.genero || undefined,
+        contrasena: datos.contrasena,
+        direccion: {
+          comuna: datos.comuna,
+          calle: datos.calle,
+          numero: datos.numero,
+          departamentoOficina: datos.departamentoOficina
+        }
+      };
+
+      try {
+        const respuesta = await fetch('/api/usuarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await respuesta.json();
+
+        if (!respuesta.ok) {
+          const detalle = data.errores ? data.errores.join(' | ') : (data.mensaje || 'Error desconocido');
+          throw new Error(detalle);
+        }
+
+        mostrarMensaje('mensajeUsuario', 'Usuario registrado correctamente ✅', 'ok');
+        form.reset();
+        cargarUsuarios();
+      } catch (error) {
+        mostrarMensaje('mensajeUsuario', 'Error: ' + error.message, 'error');
+      }
+    });
+
+    // --- Envío del formulario de Libro ---
+    document.getElementById('formLibro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const datos = Object.fromEntries(new FormData(form).entries());
+
+      const body = {
+        usuario: datos.usuario,
+        titulo: datos.titulo,
+        autor: datos.autor,
+        editorial: datos.editorial,
+        isbn: datos.isbn,
+        genero: datos.genero,
+        paginas: datos.paginas ? Number(datos.paginas) : undefined,
+        fechaPublicacion: datos.fechaPublicacion || undefined,
+        idioma: datos.idioma,
+        estado: datos.estado
+      };
+
+      try {
+        const respuesta = await fetch('/api/libros', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await respuesta.json();
+
+        if (!respuesta.ok) {
+          const detalle = data.errores ? data.errores.join(' | ') : (data.mensaje || 'Error desconocido');
+          throw new Error(detalle);
+        }
+
+        mostrarMensaje('mensajeLibro', 'Libro registrado correctamente ✅', 'ok');
+        form.reset();
+        cargarUsuarios();
+      } catch (error) {
+        mostrarMensaje('mensajeLibro', 'Error: ' + error.message, 'error');
+      }
+    });
+
+    cargarUsuarios();
+  </script>
+</body>
+</html>
